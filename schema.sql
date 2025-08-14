@@ -1,4 +1,4 @@
-/* ============================================================
+/* 
    Home Linen Inventory & Orders — MySQL Relational Schema
    Author: Your Name
    Purpose: End-to-end schema for products, variants, inventory,
@@ -8,7 +8,7 @@
    - Demonstrates 1-1, 1-M, M-M, and a self-referencing hierarchy.
    - Uses InnoDB, utf8mb4, and CHECK constraints (MySQL 8.0.16+).
    - Only CREATE TABLE statements (plus optional DB selection).
-   ============================================================ */
+    */
 
 /* Optional: create and select a dedicated database */
 -- CREATE DATABASE IF NOT EXISTS home_linen_db
@@ -21,9 +21,7 @@ SET NAMES utf8mb4;
 SET time_zone = '+00:00';
 SET sql_mode = 'STRICT_ALL_TABLES';
 
-/* ============================================================
-   Reference tables (lookup dimensions)
-   ============================================================ */
+/* Reference tables (lookup dimensions) */
 
 /* Sizes (e.g., Twin, Full, Queen, King) */
 CREATE TABLE sizes (
@@ -69,9 +67,7 @@ CREATE TABLE categories (
     ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-/* ============================================================
-   Core product catalog
-   ============================================================ */
+/* Core product catalog */
 
 /* Products (style-level) */
 CREATE TABLE products (
@@ -148,9 +144,7 @@ CREATE TABLE variants (
   CONSTRAINT ck_variants_status CHECK (status IN ('active','inactive','discontinued'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-/* ============================================================
-   Inventory and locations
-   ============================================================ */
+/* Inventory and locations */
 
 /* Stock locations (e.g., Warehouse Nakuru, Shop Front) */
 CREATE TABLE inventory_locations (
@@ -181,9 +175,7 @@ CREATE TABLE inventory (
   CONSTRAINT ck_inventory_nonneg CHECK (quantity_on_hand >= 0 AND quantity_reserved >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-/* ============================================================
-   Suppliers and purchasing
-   ============================================================ */
+/* Suppliers and purchasing */
 
 CREATE TABLE suppliers (
   supplier_id   BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -231,9 +223,7 @@ CREATE TABLE purchase_order_items (
   CONSTRAINT ck_poi_cost CHECK (unit_cost >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-/* ============================================================
-   Customers, addresses, and orders
-   ============================================================ */
+/* Customers, addresses, and orders */
 
 CREATE TABLE customers (
   customer_id   BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
