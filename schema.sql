@@ -1,5 +1,4 @@
-/* 
-   Home Linen Inventory & Orders — MySQL Relational Schema
+/* Home Linen Inventory & Orders — MySQL Relational Schema
    Author: Your Name
    Purpose: End-to-end schema for products, variants, inventory,
             purchasing, sales orders, payments, and shipping.
@@ -11,10 +10,10 @@
     */
 
 /* Optional: create and select a dedicated database */
--- CREATE DATABASE IF NOT EXISTS home_linen_db
---   DEFAULT CHARACTER SET utf8mb4
---   DEFAULT COLLATE utf8mb4_unicode_ci;
--- USE home_linen_db;
+CREATE DATABASE IF NOT EXISTS home_linen_db
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
+USE home_linen_db;
 
 /* Enforce safer defaults for integrity */
 SET NAMES utf8mb4;
